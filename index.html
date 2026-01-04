@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Your Daily Forecast</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 min-h-screen flex items-center justify-center px-3 sm:px-4 md:px-6 py-4 sm:py-6 relative overflow-hidden">
+    <!-- Animated background elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 sm:top-20 sm:left-20 w-40 sm:w-72 h-40 sm:h-72 bg-white opacity-10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 sm:bottom-20 sm:right-20 w-48 sm:w-96 h-48 sm:h-96 bg-white opacity-10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <main class="wrapper relative bg-white/20 backdrop-blur-2xl rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 w-full max-w-xs sm:max-w-sm md:max-w-lg border border-white/30 transition-all duration-300 hover:shadow-3xl">
+        <!-- Header -->
+        <div class="text-center mb-6 sm:mb-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-1 sm:mb-2 tracking-tight">☀️ Weather</h1>
+            <p class="text-white/80 text-xs sm:text-sm md:text-base">Your personalized weather companion</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <section class="location-section mb-6 sm:mb-8 flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <button data-userWeather class="flex-1 bg-white/30 hover:bg-white/40 text-white font-semibold px-3 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-xl transition-all duration-300 backdrop-blur-sm border border-white/40 hover:scale-105 cursor-pointer active:scale-95 text-sm sm:text-base">
+                📍 Your Location
+            </button>
+            <div class="relative flex-1 rounded-lg sm:rounded-xl transition-all duration-300 backdrop-blur-sm border border-white/40 hover:scale-105 active:scale-95 cursor-pointer" data-searchWeather>
+                <input data-searchInput type="text" placeholder="Search city..." class="w-full bg-white/30 text-white placeholder-white/60 font-medium px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl border border-white/40 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm transition-all duration-300 text-sm sm:text-base">
+                <button data-searchBtn class="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 bg-white/40 hover:bg-white/60 p-1.5 sm:p-2 rounded-lg transition-all duration-300 cursor-pointer">
+                    <img src="./src/assets/search-icon.png" alt="search" class="w-4 sm:w-5 h-4 sm:h-5" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Weather Container -->
+        <section class="weather-container relative min-h-full">
+            <!-- Grant Location Access -->
+            <div class="grant-location-container flex flex-col items-center justify-center text-center py-8 sm:py-12 absolute inset-0 transition-all duration-500 scale-0 opacity-0 px-4" data-grantLocationContainer>
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-white/30 max-w-xs">
+                    <img src="./src/assets/location-icon.png" alt="location" class="w-16 sm:w-24 h-16 sm:h-24 mx-auto mb-3 sm:mb-4" loading="lazy">
+                    <h3 class="text-lg sm:text-2xl font-bold text-white mb-2">Enable Location</h3>
+                    <p class="text-white/80 mb-4 sm:mb-6 text-xs sm:text-sm">Allow access to get accurate weather information for your area</p>
+                    <button data-grantAccessBtn class="bg-white text-purple-600 font-semibold px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg sm:rounded-xl hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 cursor-pointer text-sm sm:text-base">
+                        🔓 Grant Access
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-container flex flex-col items-center justify-center absolute inset-0 scale-0 opacity-0 transition-all duration-500" data-loadingContainer>
+                <img src="./src/assets/loading.gif" alt="loading" class="w-40 h-40" loading="lazy">
+                <p class="text-white font-semibold mt-4 animate-pulse">Fetching weather data...</p>
+            </div>
+
+            <!-- Weather Information -->
+            <div class="weather-info-container scale-0 opacity-0 transition-all duration-500" data-weatherInfoContainer>
+                <!-- City Info -->
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <h2 class="text-3xl font-bold text-white" data-cityName>City Name</h2>
+                    <img data-countryIcon class="w-8 h-6 rounded shadow-md" alt="country" loading="lazy">
+                </div>
+
+                <!-- Main Weather Display -->
+                <div class="bg-white/20 backdrop-blur-md rounded-2xl p-6 mb-6 border border-white/30">
+                    <div class="flex flex-col items-center">
+                        <img data-weatherIcon class="w-32 h-32 drop-shadow-lg" alt="weather" loading="lazy">
+                        <p class="text-xl text-white/90 font-medium capitalize mb-2" data-weatherDescription>Description</p>
+                        <p class="text-6xl font-bold text-white mb-1" data-temperature>--°C</p>
+                    </div>
+                </div>
+
+                <!-- Weather Details Grid -->
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- Wind Speed -->
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+                        <div class="flex flex-col items-center text-center">
+                            <img src="./src/assets/wind-icon.png" alt="wind" class="w-10 h-10 mb-2" loading="lazy">
+                            <p class="text-2xl font-bold text-white" data-windSpeed>--</p>
+                            <p class="text-xs text-white/70 font-medium">km/h</p>
+                            <p class="text-xs text-white/60 mt-1">Wind</p>
+                        </div>
+                    </div>
+
+                    <!-- Humidity -->
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+                        <div class="flex flex-col items-center text-center">
+                            <img src="./src/assets/humidity-icon.png" alt="humidity" class="w-10 h-10 mb-2" loading="lazy">
+                            <p class="text-2xl font-bold text-white" data-humidity>--</p>
+                            <p class="text-xs text-white/70 font-medium">%</p>
+                            <p class="text-xs text-white/60 mt-1">Humidity</p>
+                        </div>
+                    </div>
+
+                    <!-- Cloudiness -->
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30 hover:bg-white/30 transition-all duration-300 hover:scale-105">
+                        <div class="flex flex-col items-center text-center">
+                            <img src="./src/assets/clouds-icon.png" alt="clouds" class="w-10 h-10 mb-2" loading="lazy">
+                            <p class="text-2xl font-bold text-white" data-cloudiness>--</p>
+                            <p class="text-xs text-white/70 font-medium">%</p>
+                            <p class="text-xs text-white/60 mt-1">Clouds</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
