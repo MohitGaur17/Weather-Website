@@ -15,9 +15,9 @@ const windSpeed = document.querySelector("[data-windSpeed]");
 const humidity = document.querySelector("[data-humidity]");
 const cloudiness = document.querySelector("[data-cloudiness]");
 
-const API_KEY = "dd7c72d62296931054ece8aa5faa2e99";
+const API_KEY = "YOUR_API_KEY_HERE"; // Replace with your OpenWeatherMap API key
+let currentTab = userWeather;
 
-let currentCity = null;
 userWeather.classList.add("border-b-4", "border-white");
 
 userWeather.addEventListener("click", () => {
